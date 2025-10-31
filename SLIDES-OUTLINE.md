@@ -5,6 +5,7 @@ Use this outline to create presentation slides for your codelab session.
 ---
 
 ## Slide 1: Title Slide
+
 **Title:** Integrate Gemini API into Angular Applications  
 **Subtitle:** Build an AI-Powered Chatbot with Function Calling  
 **Footer:** [Your Name] | GDG [Location] | [Date]
@@ -16,6 +17,7 @@ Use this outline to create presentation slides for your codelab session.
 ## Slide 2: What We'll Build Today
 
 **Bullet Points:**
+
 - ✨ Real-time AI chatbot
 - 🛠️ Custom function tools
 - 🌐 Web-grounded responses
@@ -28,6 +30,7 @@ Use this outline to create presentation slides for your codelab session.
 ## Slide 3: Prerequisites
 
 **You Should Have:**
+
 - ✅ Node.js v18+ installed
 - ✅ Basic Angular knowledge
 - ✅ TypeScript familiarity
@@ -41,6 +44,7 @@ Use this outline to create presentation slides for your codelab session.
 ## Slide 4: What is Gemini?
 
 **Key Points:**
+
 - Google's multimodal AI model family
 - State-of-the-art capabilities
 - Multiple models for different needs:
@@ -58,6 +62,7 @@ Use this outline to create presentation slides for your codelab session.
 "Extend AI capabilities by letting it call your custom functions"
 
 **Example Flow:**
+
 ```
 User: "What's the weather in Tokyo?"
   ↓
@@ -77,6 +82,7 @@ Gemini: "It's 15°C and cloudy in Tokyo"
 ## Slide 6: Why Function Calling?
 
 **Use Cases:**
+
 - 📦 Check order status
 - 🌤️ Get real-time weather
 - 💰 Fetch stock prices
@@ -120,12 +126,14 @@ Gemini: "It's 15°C and cloudy in Tokyo"
 ## Slide 8: Tech Stack
 
 **Frontend:**
+
 - Angular 20
 - TypeScript 5.8
 - TailwindCSS
 - RxJS Signals
 
 **AI/Backend:**
+
 - @google/genai library
 - Gemini 2.5 Flash model
 - Function calling
@@ -149,6 +157,7 @@ Gemini: "It's 15°C and cloudy in Tokyo"
 ## Slide 10: Getting Your API Key
 
 **Step-by-Step:**
+
 1. Visit: aistudio.google.com/app/apikey
 2. Sign in with Google account
 3. Click "Create API Key"
@@ -163,12 +172,12 @@ Gemini: "It's 15°C and cloudy in Tokyo"
 
 ## Slide 11: Key Files Overview
 
-| File | Purpose |
-|------|---------|
-| `gemini.service.ts` | Core AI logic |
+| File                 | Purpose              |
+| -------------------- | -------------------- |
+| `gemini.service.ts`  | Core AI logic        |
 | `available-tools.ts` | Function definitions |
-| `app.component.ts` | Chat UI |
-| `chat.model.ts` | Type definitions |
+| `app.component.ts`   | Chat UI              |
+| `chat.model.ts`      | Type definitions     |
 
 **Action:** "Let's explore each file"
 
@@ -179,10 +188,10 @@ Gemini: "It's 15°C and cloudy in Tokyo"
 **Key Methods:**
 
 ```typescript
-constructor()        // Initialize AI client
-startChat()         // Create chat session
-sendMessage()       // Send user input
-handleResponse()    // Process AI response
+constructor(); // Initialize AI client
+startChat(); // Create chat session
+sendMessage(); // Send user input
+handleResponse(); // Process AI response
 ```
 
 **Visual:** Code snippet highlighting each method
@@ -192,6 +201,7 @@ handleResponse()    // Process AI response
 ## Slide 13: Chat Session Lifecycle
 
 **Flow:**
+
 1. User sends message
 2. Service checks if chat exists
 3. If not, creates new chat session
@@ -228,6 +238,7 @@ handleResponse()    // Process AI response
 **Three Parts:**
 
 1. **Implementation** (the actual code)
+
    ```typescript
    function getWeather(location: string) {
      // Your logic here
@@ -235,6 +246,7 @@ handleResponse()    // Process AI response
    ```
 
 2. **Declaration** (tell Gemini about it)
+
    ```typescript
    {
      name: "getWeather",
@@ -245,7 +257,7 @@ handleResponse()    // Process AI response
 
 3. **Mapping** (connect name to code)
    ```typescript
-   toolImplementations = { getWeather }
+   toolImplementations = { getWeather };
    ```
 
 ---
@@ -255,6 +267,7 @@ handleResponse()    // Process AI response
 **Your Task:** Add a stock price function
 
 **Success Criteria:**
+
 - ✅ Function returns mock stock data
 - ✅ Gemini calls it when asked
 - ✅ Response displays correctly
@@ -288,12 +301,14 @@ handleResponse()    // Process AI response
 ## Slide 18: Debugging Tips
 
 **Use Browser Console:**
+
 - F12 to open DevTools
 - Look for "Calling tool:" messages
 - Check for errors
 - Inspect API responses
 
 **Common Issues:**
+
 - ❌ API key invalid → Check for typos
 - ❌ Function not called → Review description
 - ❌ Wrong arguments → Check parameter types
@@ -303,11 +318,13 @@ handleResponse()    // Process AI response
 ## Slide 19: Grounding with Google Search
 
 **What is Grounding?**
+
 - Connects AI to real-world data
 - Adds citations to responses
 - Increases trust and accuracy
 
 **How It Works:**
+
 1. Enable in config: `{ googleSearch: {} }`
 2. Gemini searches when needed
 3. Returns response + sources
@@ -320,12 +337,14 @@ handleResponse()    // Process AI response
 ## Slide 20: Best Practices - Security
 
 **DO ✅**
+
 - Use environment variables
 - Add `.env.local` to `.gitignore`
 - Rotate keys periodically
 - Monitor usage quotas
 
 **DON'T ❌**
+
 - Hardcode keys in code
 - Commit keys to Git
 - Share keys publicly
@@ -336,11 +355,13 @@ handleResponse()    // Process AI response
 ## Slide 21: Best Practices - Performance
 
 **Model Selection:**
+
 - 🏃 **Flash** - Fast, efficient, chat apps
 - 💪 **Pro** - Complex tasks, analysis
 - 🧪 **Exp** - Latest experimental features
 
 **Optimization Tips:**
+
 - Keep prompts concise
 - Use appropriate model
 - Implement caching
@@ -351,8 +372,9 @@ handleResponse()    // Process AI response
 ## Slide 22: Best Practices - User Experience
 
 **Good UX:**
+
 - ✅ Show loading states
-- ✅ Handle errors gracefully  
+- ✅ Handle errors gracefully
 - ✅ Provide example prompts
 - ✅ Clear conversation starter
 - ✅ Citation links
@@ -366,14 +388,17 @@ handleResponse()    // Process AI response
 **What's Possible:**
 
 1. **Streaming Responses**
+
    - Typewriter effect
    - Real-time updates
 
 2. **Multimodal Input**
+
    - Upload images
    - Analyze with AI
 
 3. **System Instructions**
+
    - Custom personality
    - Domain expertise
 
@@ -388,16 +413,19 @@ handleResponse()    // Process AI response
 **Take It Further:**
 
 🎯 **Easy:**
+
 - Add more mock tools
 - Customize UI styling
 - Add conversation starters
 
 🎯 **Medium:**
+
 - Implement localStorage
 - Add clear chat button
 - Show typing indicators
 
 🎯 **Hard:**
+
 - Streaming responses
 - Image upload
 - Deploy to production
@@ -424,12 +452,14 @@ handleResponse()    // Process AI response
 ## Slide 26: Resources
 
 **Learn More:**
+
 - 📖 [Gemini API Docs](https://ai.google.dev/docs)
 - 💻 [GitHub Repo](your-repo-url)
 - 🎓 [AI Studio](https://aistudio.google.com)
 - 📚 [Angular Docs](https://angular.dev)
 
 **Community:**
+
 - Discord: [your-invite]
 - Office Hours: [schedule]
 - Next Event: [date]
@@ -439,6 +469,7 @@ handleResponse()    // Process AI response
 ## Slide 27: What We Learned
 
 **Today You:**
+
 - ✅ Integrated Gemini API
 - ✅ Built a chatbot interface
 - ✅ Implemented function calling
@@ -469,6 +500,7 @@ handleResponse()    // Process AI response
 **Questions?**
 
 💬 Ask now or reach out later:
+
 - Email: [your-email]
 - Discord: [your-handle]
 - Twitter: [your-handle]
@@ -483,6 +515,7 @@ handleResponse()    // Process AI response
 **You did great!** 🎉
 
 **Stay Connected:**
+
 - ⭐ Star the repo
 - 🐦 Tweet your project
 - 📧 Subscribe for updates
@@ -497,17 +530,20 @@ handleResponse()    // Process AI response
 ### Design Recommendations
 
 **Color Scheme:**
+
 - Primary: Google Blue (#4285F4)
 - Secondary: Gemini Purple (#8E44AD)
 - Accent: Success Green (#00C851)
 - Background: White or Light Gray
 
 **Fonts:**
+
 - Headers: Google Sans / Montserrat Bold
 - Body: Roboto / Open Sans
 - Code: Fira Code / JetBrains Mono
 
 **Visuals:**
+
 - Use screenshots from actual app
 - Create flow diagrams for processes
 - Include code snippets (syntax highlighted)
@@ -517,12 +553,14 @@ handleResponse()    // Process AI response
 ### Animation Suggestions
 
 **Effective Animations:**
+
 - Fade in bullet points one at a time
 - Slide in code examples
 - Zoom into important details
 - Use transitions for flow diagrams
 
 **Avoid:**
+
 - Excessive animations
 - Distracting movements
 - Long transitions
@@ -552,6 +590,7 @@ handleResponse()    // Process AI response
 **Example:**
 
 **Slide: Function Calling Flow**
+
 - **Key Message:** Function calling lets AI execute your code
 - **Talk Track:** "When a user asks about weather, Gemini doesn't have real-time data. Instead, it calls your function, gets the result, and formulates a natural response."
 - **Demo:** Show console.log of function being called
@@ -563,6 +602,7 @@ handleResponse()    // Process AI response
 ## 🎨 Visual Assets Needed
 
 **Screenshots to Take:**
+
 1. Final chatbot interface (clean state)
 2. Example conversation with function call
 3. Console showing debug messages
@@ -573,12 +613,14 @@ handleResponse()    // Process AI response
 8. Mobile responsive view (optional)
 
 **Diagrams to Create:**
+
 1. Architecture overview
 2. Function calling flow
 3. Data flow from user to response
 4. Project file structure tree
 
 **Icons to Use:**
+
 - Chat bubble (💬)
 - Robot/AI (🤖)
 - Tools (🛠️)

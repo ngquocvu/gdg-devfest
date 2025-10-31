@@ -123,27 +123,32 @@ Use this checklist to track your progress through the Gemini Angular Codelab!
 ## 🎯 Challenges (Optional)
 
 ### Challenge 1: Add More Tools
+
 - [ ] Created currency converter function
 - [ ] Created unit converter function
 - [ ] Created timezone function
 - [ ] All tools work correctly
 
 ### Challenge 2: Streaming Responses
+
 - [ ] Implemented streaming API calls
 - [ ] Added typewriter effect to UI
 - [ ] Tested streaming successfully
 
 ### Challenge 3: Conversation History
+
 - [ ] Saved chat to localStorage
 - [ ] Restored chat on page reload
 - [ ] Added clear history button
 
 ### Challenge 4: Multi-Modal Input
+
 - [ ] Added image upload capability
 - [ ] Integrated with Gemini vision model
 - [ ] Tested with sample images
 
 ### Challenge 5: System Instructions
+
 - [ ] Added custom system instructions
 - [ ] Tested personality changes
 - [ ] Experimented with different instructions
@@ -165,22 +170,26 @@ Use this checklist to track your progress through the Gemini Angular Codelab!
 ## 🎉 Completion Status
 
 ### Basic Completion (Core Learning)
+
 To complete the basic codelab, you should have:
+
 - ✅ Working chatbot with Gemini API
 - ✅ Understanding of function calling
 - ✅ One custom tool implemented
 - ✅ Basic testing completed
 
-**Progress**: _____ / 30 core items completed
+**Progress**: **\_** / 30 core items completed
 
 ### Advanced Completion (Extra Credit)
+
 To go above and beyond:
+
 - ✅ All basic items
 - ✅ Best practices implemented (env vars, error handling)
 - ✅ At least 2 challenges completed
 - ✅ Personalized UI or features
 
-**Progress**: _____ / 40 total items completed
+**Progress**: **\_** / 40 total items completed
 
 ---
 
@@ -188,14 +197,14 @@ To go above and beyond:
 
 Rate your understanding (1-5, where 5 = expert):
 
-- Angular fundamentals: _____ / 5
-- Gemini API basics: _____ / 5
-- Function calling concept: _____ / 5
-- Service integration: _____ / 5
-- Error handling: _____ / 5
-- Best practices: _____ / 5
+- Angular fundamentals: **\_** / 5
+- Gemini API basics: **\_** / 5
+- Function calling concept: **\_** / 5
+- Service integration: **\_** / 5
+- Error handling: **\_** / 5
+- Best practices: **\_** / 5
 
-**Overall confidence**: _____ / 5
+**Overall confidence**: **\_** / 5
 
 ---
 
@@ -204,19 +213,25 @@ Rate your understanding (1-5, where 5 = expert):
 Based on your completion:
 
 ### If you completed 20-25 items:
+
 ✨ **Great start!** Focus on:
+
 - Reviewing Parts 3-4 again
 - Completing the custom tool exercise
 - Testing more thoroughly
 
 ### If you completed 26-35 items:
+
 🔥 **Awesome job!** Try:
+
 - Attempting Challenge 1 (add more tools)
 - Implementing best practices
 - Building a mini project
 
 ### If you completed 36+ items:
+
 🚀 **Outstanding!** You're ready to:
+
 - Build production applications
 - Explore advanced Gemini features
 - Teach others what you learned
@@ -237,25 +252,28 @@ Check the ones that interest you:
 - [ ] Meeting summarizer
 - [ ] Recipe finder with dietary constraints
 - [ ] Travel planner with real-time data
-- [ ] Other: ________________________________
+- [ ] Other: **************\_\_\_\_**************
 
 ---
 
 ## 🆘 Having Issues?
 
 ### Stuck on Setup?
+
 - [ ] Reviewed troubleshooting section
 - [ ] Checked Node version
 - [ ] Tried clearing npm cache
 - [ ] Asked instructor/community
 
 ### Confused About Concepts?
+
 - [ ] Re-read relevant section
 - [ ] Watched concept video (if available)
 - [ ] Reviewed code comments
 - [ ] Asked a question
 
 ### Code Not Working?
+
 - [ ] Checked browser console for errors
 - [ ] Verified API key is correct
 - [ ] Compared with working example
@@ -268,24 +286,36 @@ Check the ones that interest you:
 Use this space for your own notes:
 
 **Key Learnings:**
-_________________________________________
-_________________________________________
-_________________________________________
+
+---
+
+---
+
+---
 
 **Questions to Research:**
-_________________________________________
-_________________________________________
-_________________________________________
+
+---
+
+---
+
+---
 
 **Ideas to Try:**
-_________________________________________
-_________________________________________
-_________________________________________
+
+---
+
+---
+
+---
 
 **Resources to Check Out:**
-_________________________________________
-_________________________________________
-_________________________________________
+
+---
+
+---
+
+---
 
 ---
 
@@ -296,9 +326,10 @@ Once you've completed the core items, you've successfully:
 ✨ Integrated a powerful AI into an Angular app  
 ✨ Learned function calling for extensibility  
 ✨ Built a real-world chatbot interface  
-✨ Understood best practices for AI development  
+✨ Understood best practices for AI development
 
 **Share your success:**
+
 - Tweet about it! #GeminiAPI #Angular #GDG
 - Show your project to friends
 - Write a blog post about your experience
@@ -308,4 +339,4 @@ Once you've completed the core items, you've successfully:
 
 **Keep learning and building! 🚀**
 
-*Last Updated: October 29, 2025*
+_Last Updated: October 29, 2025_

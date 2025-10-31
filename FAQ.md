@@ -9,6 +9,7 @@ Common questions and answers about the Gemini Angular Codelab.
 ### Q: What if I don't have Node.js installed?
 
 **A:** Download and install Node.js from [nodejs.org](https://nodejs.org). We recommend the LTS (Long Term Support) version. After installation, verify with:
+
 ```bash
 node --version
 npm --version
@@ -17,6 +18,7 @@ npm --version
 ### Q: Can I use Yarn or pnpm instead of npm?
 
 **A:** Yes! The project works with any package manager:
+
 ```bash
 # Yarn
 yarn install
@@ -30,6 +32,7 @@ pnpm dev
 ### Q: What if port 4200 is already in use?
 
 **A:** Run on a different port:
+
 ```bash
 npm run dev -- --port 4201
 ```
@@ -45,6 +48,7 @@ npm run dev -- --port 4201
 ### Q: Is the Gemini API free?
 
 **A:** Yes! Gemini API has a generous free tier:
+
 - 1,500 requests per day (RPD)
 - 1 million tokens per minute (TPM)
 - Perfect for learning and development
@@ -54,6 +58,7 @@ See [pricing details](https://ai.google.dev/pricing) for paid tiers.
 ### Q: Can I use the same API key for production?
 
 **A:** For production, create a separate API key and:
+
 - Use Google Cloud project API keys
 - Implement proper rate limiting
 - Monitor usage quotas
@@ -62,7 +67,9 @@ See [pricing details](https://ai.google.dev/pricing) for paid tiers.
 ### Q: How do I secure my API key?
 
 **A:** Best practices:
+
 1. **Never commit to Git:**
+
    ```bash
    # Add to .gitignore
    .env.local
@@ -70,8 +77,9 @@ See [pricing details](https://ai.google.dev/pricing) for paid tiers.
    ```
 
 2. **Use environment variables:**
+
    ```typescript
-   apiKey: import.meta.env.VITE_GEMINI_API_KEY
+   apiKey: import.meta.env.VITE_GEMINI_API_KEY;
    ```
 
 3. **For production, use backend proxy:**
@@ -82,6 +90,7 @@ See [pricing details](https://ai.google.dev/pricing) for paid tiers.
 ### Q: What if my API key doesn't work?
 
 **A:** Check these:
+
 - ✅ No extra spaces or quotes
 - ✅ Key is enabled in AI Studio
 - ✅ Haven't exceeded quota
@@ -101,15 +110,17 @@ See [pricing details](https://ai.google.dev/pricing) for paid tiers.
 **A:** Common causes:
 
 1. **Description not clear enough:**
+
    ```typescript
    // ❌ Too vague
-   description: "Gets data"
-   
+   description: 'Gets data';
+
    // ✅ Specific
-   description: "Get current weather for a specific city or location"
+   description: 'Get current weather for a specific city or location';
    ```
 
 2. **Function name mismatch:**
+
    ```typescript
    // Must match exactly
    functionDeclarations: [{ name: "getWeather", ... }]
@@ -117,11 +128,12 @@ See [pricing details](https://ai.google.dev/pricing) for paid tiers.
    ```
 
 3. **Not included in tools config:**
+
    ```typescript
    tools: [
      { functionDeclarations }, // Make sure this is here!
-     { googleSearch: {} }
-   ]
+     { googleSearch: {} },
+   ];
    ```
 
 4. **Prompt not specific enough:**
@@ -133,6 +145,7 @@ See [pricing details](https://ai.google.dev/pricing) for paid tiers.
 ### Q: Can functions call other functions?
 
 **A:** Not directly through Gemini. But your implementation can:
+
 ```typescript
 function complexTask(input: string) {
   const data = helperFunction1(input);
@@ -144,6 +157,7 @@ function complexTask(input: string) {
 ### Q: How do I pass complex objects as parameters?
 
 **A:** Define the structure in parameters:
+
 ```typescript
 parameters: {
   type: Type.OBJECT,
@@ -162,6 +176,7 @@ parameters: {
 ### Q: Can I make actual API calls in my functions?
 
 **A:** Absolutely! Example:
+
 ```typescript
 async function getRealWeather(location: string): Promise<object> {
   const response = await fetch(
@@ -176,6 +191,7 @@ Don't forget to make the function async and handle errors!
 ### Q: How many functions can I define?
 
 **A:** No hard limit, but keep it reasonable (5-20 is typical). Too many functions can:
+
 - Increase latency
 - Confuse the model
 - Use more tokens
@@ -183,11 +199,12 @@ Don't forget to make the function async and handle errors!
 ### Q: Can I disable function calling temporarily?
 
 **A:** Yes, omit `functionDeclarations` from tools:
+
 ```typescript
 tools: [
   // { functionDeclarations }, // Commented out
-  { googleSearch: {} }
-]
+  { googleSearch: {} },
+];
 ```
 
 ---
@@ -198,17 +215,18 @@ tools: [
 
 **A:** It depends on your needs:
 
-| Model | Best For | Speed | Cost |
-|-------|----------|-------|------|
-| `gemini-2.5-flash` | Chat, real-time apps | ⚡⚡⚡ | $ |
-| `gemini-2.5-pro` | Complex reasoning | ⚡⚡ | $$$ |
-| `gemini-2.0-flash-exp` | Trying new features | ⚡⚡⚡ | $ |
+| Model                  | Best For             | Speed  | Cost |
+| ---------------------- | -------------------- | ------ | ---- |
+| `gemini-2.5-flash`     | Chat, real-time apps | ⚡⚡⚡ | $    |
+| `gemini-2.5-pro`       | Complex reasoning    | ⚡⚡   | $$$  |
+| `gemini-2.0-flash-exp` | Trying new features  | ⚡⚡⚡ | $    |
 
 For this codelab: **gemini-2.5-flash** is perfect!
 
 ### Q: Can I switch models dynamically?
 
 **A:** Yes! Pass model as parameter:
+
 ```typescript
 private startChat(model: string = 'gemini-2.5-flash'): void {
   this.chat = this.ai.chats.create({ model, config: {...} });
@@ -218,6 +236,7 @@ private startChat(model: string = 'gemini-2.5-flash'): void {
 ### Q: What are system instructions?
 
 **A:** They guide the AI's behavior:
+
 ```typescript
 config: {
   systemInstruction: 'You are a friendly tech support agent...',
@@ -226,6 +245,7 @@ config: {
 ```
 
 Use them to:
+
 - Define personality
 - Set expertise domain
 - Add constraints
@@ -234,6 +254,7 @@ Use them to:
 ### Q: How do I control response length?
 
 **A:** Use generation config:
+
 ```typescript
 config: {
   maxOutputTokens: 500,  // Shorter responses
@@ -246,13 +267,14 @@ config: {
 ### Q: What is temperature and how does it work?
 
 **A:** Temperature controls randomness:
+
 - **0.0-0.3**: Focused, deterministic (good for facts)
 - **0.4-0.7**: Balanced (good for chat)
 - **0.8-1.0**: Creative, varied (good for writing)
 
 ```typescript
 config: {
-  temperature: 0.2  // For factual responses
+  temperature: 0.2; // For factual responses
 }
 ```
 
@@ -267,12 +289,14 @@ config: {
 ### Q: When should I use Google Search grounding?
 
 **A:** Use it for:
+
 - ✅ Current events
 - ✅ Real-time data
 - ✅ Fact-checking
 - ✅ Recent information
 
 Don't use for:
+
 - ❌ Personal/private data
 - ❌ Time-sensitive critical decisions
 - ❌ When low latency is crucial
@@ -280,6 +304,7 @@ Don't use for:
 ### Q: How do citations work?
 
 **A:** Gemini returns:
+
 1. `groundingChunks`: Source URLs and titles
 2. `groundingSupports`: Which parts cite which sources
 3. UI displays as [1], [2] links
@@ -289,14 +314,15 @@ See `chat-message.component.ts` for implementation.
 ### Q: Can I use my own documents for grounding?
 
 **A:** Yes! Use `urlContext`:
+
 ```typescript
 tools: [
-  { 
+  {
     urlContext: {
-      urls: ['https://your-docs.com/page1', 'https://your-docs.com/page2']
-    }
-  }
-]
+      urls: ['https://your-docs.com/page1', 'https://your-docs.com/page2'],
+    },
+  },
+];
 ```
 
 ### Q: Does grounding cost more?
@@ -328,18 +354,21 @@ Also check the Network tab for API calls.
 **A:** Optimization tips:
 
 1. **Use Flash model:**
+
    ```typescript
-   model: 'gemini-2.5-flash'
+   model: 'gemini-2.5-flash';
    ```
 
 2. **Reduce context:**
+
    - Keep conversation history shorter
    - Trim old messages
 
 3. **Implement caching:**
+
    ```typescript
    config: {
-     cachedContent: previousContext
+     cachedContent: previousContext;
    }
    ```
 
@@ -351,6 +380,7 @@ Also check the Network tab for API calls.
 ### Q: How do I handle errors gracefully?
 
 **A:** Wrap in try-catch:
+
 ```typescript
 try {
   const response = await this.geminiService.sendMessage(message);
@@ -369,12 +399,13 @@ try {
 ### Q: Can I test without using real API calls?
 
 **A:** Yes! Create a mock service:
+
 ```typescript
 class MockGeminiService {
   async sendMessage(prompt: string): Promise<ChatMessage> {
     return {
       role: 'model',
-      content: 'Mock response for: ' + prompt
+      content: 'Mock response for: ' + prompt,
     };
   }
 }
@@ -385,12 +416,13 @@ Use in tests or development.
 ### Q: How do I add TypeScript types for Gemini responses?
 
 **A:** The `@google/genai` library includes types:
+
 ```typescript
-import { 
+import {
   GenerateContentResponse,
   Part,
   FunctionCall,
-  GroundingMetadata 
+  GroundingMetadata,
 } from '@google/genai';
 ```
 
@@ -401,6 +433,7 @@ import {
 ### Q: How do I add a typing indicator?
 
 **A:** Use a loading state:
+
 ```typescript
 // In component
 @if (isLoading()) {
@@ -420,6 +453,7 @@ See `app.component.html` for existing implementation.
 ### Q: Can I customize the chat UI?
 
 **A:** Absolutely! The app uses TailwindCSS:
+
 ```typescript
 // Change colors in chat-message.component.html
 [class.bg-blue-500]="isUser()"  // Change to bg-purple-500
@@ -430,6 +464,7 @@ Or modify `tailwind.config.js` for global changes.
 ### Q: How do I add message timestamps?
 
 **A:** Update the model:
+
 ```typescript
 export interface ChatMessage {
   role: MessageRole;
@@ -446,21 +481,21 @@ export interface ChatMessage {
 ```
 
 Display in template:
+
 ```html
-<span class="text-xs">
-  {{ message().timestamp | date:'short' }}
-</span>
+<span class="text-xs"> {{ message().timestamp | date:'short' }} </span>
 ```
 
 ### Q: How do I implement streaming responses (typewriter effect)?
 
 **A:** Use `sendMessageStreaming`:
+
 ```typescript
 async sendMessageStreaming(prompt: string) {
   const stream = await this.chat!.sendMessageStreaming({
     message: prompt
   });
-  
+
   let fullText = '';
   for await (const chunk of stream) {
     fullText += chunk.text;
@@ -480,6 +515,7 @@ async sendMessageStreaming(prompt: string) {
 For production: Consider a backend proxy
 
 **Why backend proxy?**
+
 - Hide API keys
 - Rate limiting
 - Request validation
@@ -489,6 +525,7 @@ For production: Consider a backend proxy
 ### Q: How do I implement rate limiting?
 
 **A:** Track requests:
+
 ```typescript
 class RateLimiter {
   private requests: Date[] = [];
@@ -498,9 +535,9 @@ class RateLimiter {
   canMakeRequest(): boolean {
     const now = new Date();
     this.requests = this.requests.filter(
-      time => now.getTime() - time.getTime() < this.window
+      (time) => now.getTime() - time.getTime() < this.window
     );
-    
+
     if (this.requests.length < this.limit) {
       this.requests.push(now);
       return true;
@@ -513,19 +550,20 @@ class RateLimiter {
 ### Q: How do I validate user input?
 
 **A:** Sanitize and validate:
+
 ```typescript
 sendMessage() {
   const input = this.userInput().trim();
-  
+
   // Validate length
   if (input.length > 1000) {
     this.showError('Message too long');
     return;
   }
-  
+
   // Sanitize HTML
   const sanitized = this.sanitizeHtml(input);
-  
+
   // Send to API
   this.geminiService.sendMessage(sanitized);
 }
@@ -534,12 +572,14 @@ sendMessage() {
 ### Q: Should I log user conversations?
 
 **A:** Consider:
+
 - ✅ Privacy regulations (GDPR, CCPA)
 - ✅ User consent
 - ✅ Data retention policies
 - ✅ Secure storage
 
 If logging:
+
 - Anonymize data
 - Encrypt storage
 - Set expiration
@@ -554,18 +594,21 @@ If logging:
 **A:** Popular options:
 
 **Vercel (easiest):**
+
 ```bash
 npm install -g vercel
 vercel
 ```
 
 **Netlify:**
+
 ```bash
 npm run build
 # Upload dist/ folder to Netlify
 ```
 
 **Firebase Hosting:**
+
 ```bash
 npm install -g firebase-tools
 firebase init
@@ -590,6 +633,7 @@ firebase deploy
 **A:** Most platforms support env vars:
 
 **Vercel:**
+
 ```bash
 vercel env add VITE_GEMINI_API_KEY
 ```
@@ -598,8 +642,9 @@ vercel env add VITE_GEMINI_API_KEY
 Dashboard → Site settings → Environment variables
 
 **Code:**
+
 ```typescript
-apiKey: import.meta.env.VITE_GEMINI_API_KEY
+apiKey: import.meta.env.VITE_GEMINI_API_KEY;
 ```
 
 ---
@@ -621,6 +666,7 @@ apiKey: import.meta.env.VITE_GEMINI_API_KEY
 ### Q: Where can I find more examples?
 
 **A:** Resources:
+
 - [Gemini Cookbook](https://github.com/google-gemini/cookbook)
 - [AI Studio](https://aistudio.google.com) - Try prompts
 - [Official Docs](https://ai.google.dev/docs)
@@ -629,6 +675,7 @@ apiKey: import.meta.env.VITE_GEMINI_API_KEY
 ### Q: Can I use Gemini with other frameworks?
 
 **A:** Yes! The `@google/genai` library works with:
+
 - React
 - Vue
 - Svelte
@@ -640,13 +687,13 @@ apiKey: import.meta.env.VITE_GEMINI_API_KEY
 
 **A:** Key differences:
 
-| Feature | Gemini | ChatGPT |
-|---------|--------|---------|
-| Provider | Google | OpenAI |
-| Grounding | Native Google Search | Requires plugin |
-| Free Tier | Generous | Limited |
-| Multimodal | Built-in | Separate models |
-| Function Calling | Native | Tools/Functions API |
+| Feature          | Gemini               | ChatGPT             |
+| ---------------- | -------------------- | ------------------- |
+| Provider         | Google               | OpenAI              |
+| Grounding        | Native Google Search | Requires plugin     |
+| Free Tier        | Generous             | Limited             |
+| Multimodal       | Built-in             | Separate models     |
+| Function Calling | Native               | Tools/Functions API |
 
 Both are powerful - choose based on your needs!
 
@@ -657,6 +704,7 @@ Both are powerful - choose based on your needs!
 ### Q: I get CORS errors. What do I do?
 
 **A:** This shouldn't happen with Gemini API (CORS-enabled). If it does:
+
 1. Check if API key is correct
 2. Verify you're using the right endpoint
 3. Try incognito/private window
@@ -666,6 +714,7 @@ Both are powerful - choose based on your needs!
 ### Q: npm install fails. How do I fix it?
 
 **A:** Try these steps:
+
 ```bash
 # Clear npm cache
 npm cache clean --force
@@ -684,6 +733,7 @@ yarn install
 ### Q: The app builds but shows blank page. Help!
 
 **A:** Debug steps:
+
 1. Check browser console (F12) for errors
 2. Verify API key is set
 3. Check network tab for failed requests
@@ -693,9 +743,10 @@ yarn install
 ### Q: Function calls work in console but not in UI. Why?
 
 **A:** Likely a state management issue:
+
 ```typescript
 // Make sure you're using signals properly
-this.messages.update(current => [...current, newMessage]);
+this.messages.update((current) => [...current, newMessage]);
 
 // Not:
 this.messages.push(newMessage); // Won't trigger change detection
@@ -708,6 +759,7 @@ this.messages.push(newMessage); // Won't trigger change detection
 ### Q: Is the app mobile-friendly?
 
 **A:** The default UI is responsive! Test on different screens. To improve:
+
 ```typescript
 // Use responsive Tailwind classes
 <div class="w-full md:max-w-2xl lg:max-w-4xl">
@@ -716,18 +768,11 @@ this.messages.push(newMessage); // Won't trigger change detection
 ### Q: How do I make it accessible?
 
 **A:** Add ARIA labels and keyboard support:
-```html
-<input 
-  aria-label="Chat message input"
-  placeholder="Type your message..."
-/>
 
-<button 
-  aria-label="Send message"
-  [disabled]="isLoading()"
->
-  Send
-</button>
+```html
+<input aria-label="Chat message input" placeholder="Type your message..." />
+
+<button aria-label="Send message" [disabled]="isLoading()">Send</button>
 ```
 
 Test with screen readers!
@@ -739,6 +784,7 @@ Test with screen readers!
 ### Q: Where can I get help?
 
 **A:** Multiple channels:
+
 - 💬 GDG Community Discord/Slack
 - 📧 Email: [organizer email]
 - 🐛 GitHub Issues: [repo url]
@@ -748,6 +794,7 @@ Test with screen readers!
 ### Q: Can I contribute to this project?
 
 **A:** Yes! Ways to contribute:
+
 - 🐛 Report bugs
 - ✨ Suggest features
 - 📖 Improve documentation
@@ -758,6 +805,7 @@ Test with screen readers!
 ### Q: How can I share my project?
 
 **A:** We'd love to see it!
+
 - Tweet with #GeminiAPI #GDG
 - Post in community forum
 - Add to showcase (if available)
@@ -770,6 +818,7 @@ Test with screen readers!
 ### Q: How do I implement conversation memory?
 
 **A:** Use localStorage:
+
 ```typescript
 // Save
 localStorage.setItem('chatHistory', JSON.stringify(messages));
@@ -784,6 +833,7 @@ if (saved) {
 ### Q: Can I use Gemini for code generation?
 
 **A:** Absolutely! Gemini is great for:
+
 - Code completion
 - Bug fixes
 - Code explanation
@@ -793,19 +843,21 @@ if (saved) {
 ### Q: How do I handle multi-turn conversations?
 
 **A:** Chat sessions maintain context automatically:
+
 ```typescript
 // First message
 await chat.sendMessage({ message: "What's 2+2?" });
 // Response: "4"
 
 // Follow-up (context preserved)
-await chat.sendMessage({ message: "Now multiply that by 3" });
+await chat.sendMessage({ message: 'Now multiply that by 3' });
 // Response: "12" (understands "that" = 4)
 ```
 
 ### Q: Can I fine-tune Gemini for my specific use case?
 
 **A:** Not yet for direct fine-tuning, but you can:
+
 - Use detailed system instructions
 - Provide examples in context
 - Use grounding with your documents

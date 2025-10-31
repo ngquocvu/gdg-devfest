@@ -11,12 +11,14 @@ A modern chatbot application powered by Google's Gemini API, built with Angular 
 This repository includes comprehensive codelab materials for learning:
 
 ### For Participants
+
 - **[📖 CODELAB.md](./CODELAB.md)** - Complete step-by-step tutorial (60 min)
 - **[⚡ CODELAB-QUICKSTART.md](./CODELAB-QUICKSTART.md)** - Quick 5-minute setup guide
 - **[✅ CHECKLIST.md](./CHECKLIST.md)** - Progress tracker for self-paced learning
 - **[❓ FAQ.md](./FAQ.md)** - Frequently asked questions & troubleshooting
 
 ### For Instructors
+
 - **[🎤 PRESENTER-GUIDE.md](./PRESENTER-GUIDE.md)** - Complete facilitation guide
 - **[📊 SLIDES-OUTLINE.md](./SLIDES-OUTLINE.md)** - Presentation slide deck outline
 - **[📚 MATERIALS-OVERVIEW.md](./MATERIALS-OVERVIEW.md)** - Documentation overview
@@ -28,19 +30,23 @@ This repository includes comprehensive codelab materials for learning:
 **Prerequisites:** Node.js v18+
 
 1. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 2. **Get your Gemini API Key:**
+
    - Visit [Google AI Studio](https://aistudio.google.com/app/apikey)
    - Create an API key
 
 3. **Configure the key:**
+
    - Edit `src/services/gemini.service.ts`
    - Replace `YOUR_API_KEY_HERE` with your actual key
 
 4. **Run the app:**
+
    ```bash
    npm run dev
    ```

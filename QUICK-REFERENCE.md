@@ -22,14 +22,14 @@ npm run dev
 
 ## 📚 Documentation Quick Links
 
-| Need | Document | Time |
-|------|----------|------|
-| Complete tutorial | [CODELAB.md](./CODELAB.md) | 60 min |
-| Quick setup | [CODELAB-QUICKSTART.md](./CODELAB-QUICKSTART.md) | 5 min |
-| Teaching guide | [PRESENTER-GUIDE.md](./PRESENTER-GUIDE.md) | - |
-| Progress tracking | [CHECKLIST.md](./CHECKLIST.md) | - |
-| Questions/Help | [FAQ.md](./FAQ.md) | - |
-| Presentation | [SLIDES-OUTLINE.md](./SLIDES-OUTLINE.md) | - |
+| Need              | Document                                         | Time   |
+| ----------------- | ------------------------------------------------ | ------ |
+| Complete tutorial | [CODELAB.md](./CODELAB.md)                       | 60 min |
+| Quick setup       | [CODELAB-QUICKSTART.md](./CODELAB-QUICKSTART.md) | 5 min  |
+| Teaching guide    | [PRESENTER-GUIDE.md](./PRESENTER-GUIDE.md)       | -      |
+| Progress tracking | [CHECKLIST.md](./CHECKLIST.md)                   | -      |
+| Questions/Help    | [FAQ.md](./FAQ.md)                               | -      |
+| Presentation      | [SLIDES-OUTLINE.md](./SLIDES-OUTLINE.md)         | -      |
 
 ---
 
@@ -38,13 +38,13 @@ npm run dev
 ```
 1. Setup (15 min)
    └─> Install → Get API Key → Configure → Run
-   
+
 2. Learn Basics (20 min)
    └─> Architecture → Gemini Service → Function Calling
-   
+
 3. Build Custom Tool (15 min)
    └─> Add Function → Test → Debug
-   
+
 4. Advanced Topics (10 min)
    └─> Grounding → Best Practices → Next Steps
 ```
@@ -132,13 +132,13 @@ tools: [
 
 ## 🐛 Common Issues & Fixes
 
-| Problem | Solution |
-|---------|----------|
-| API key invalid | Check for spaces, regenerate key |
-| Function not called | Improve description, check name |
-| Port in use | Use `--port 4201` |
-| npm install fails | Clear cache, delete node_modules |
-| Blank page | Check console (F12), verify API key |
+| Problem             | Solution                            |
+| ------------------- | ----------------------------------- |
+| API key invalid     | Check for spaces, regenerate key    |
+| Function not called | Improve description, check name     |
+| Port in use         | Use `--port 4201`                   |
+| npm install fails   | Clear cache, delete node_modules    |
+| Blank page          | Check console (F12), verify API key |
 
 ---
 
@@ -156,12 +156,14 @@ tools: [
 ## 📊 Success Criteria
 
 **Basic (Required):**
+
 - [x] App runs locally
 - [x] Chat works with Gemini
 - [x] Understand function calling
 - [x] One custom tool created
 
 **Advanced (Optional):**
+
 - [ ] Best practices applied
 - [ ] Multiple tools created
 - [ ] Challenges completed
@@ -175,7 +177,7 @@ tools: [
 ✅ Function calling concept  
 ✅ Real-time chat interface  
 ✅ AI best practices  
-✅ Production considerations  
+✅ Production considerations
 
 ---
 
@@ -208,16 +210,19 @@ https://angular.dev
 ## 🎯 After Codelab
 
 **Immediate:**
+
 - [ ] Complete remaining challenges
 - [ ] Build one custom use case
 - [ ] Experiment with prompts
 
 **This Week:**
+
 - [ ] Build a full project
 - [ ] Implement best practices
 - [ ] Deploy to production
 
 **This Month:**
+
 - [ ] Explore advanced features
 - [ ] Integrate into existing apps
 - [ ] Share your learnings
@@ -253,6 +258,7 @@ https://angular.dev
 You're now equipped to build AI-powered applications with Gemini and Angular!
 
 **Next Steps:**
+
 1. Complete the full codelab
 2. Build something amazing
 3. Share with the community
@@ -262,7 +268,7 @@ You're now equipped to build AI-powered applications with Gemini and Angular!
 
 **Keep Learning! Keep Building! 🚀**
 
-*Version 1.0 | October 2025 | GDG Community*
+_Version 1.0 | October 2025 | GDG Community_
 
 ---
 
@@ -270,12 +276,12 @@ You're now equipped to build AI-powered applications with Gemini and Angular!
 
 Use this space for your own notes:
 
-_________________________________
+---
 
-_________________________________
+---
 
-_________________________________
+---
 
-_________________________________
+---
 
-_________________________________
+---

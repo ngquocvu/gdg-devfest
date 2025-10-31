@@ -11,6 +11,7 @@ Welcome to this hands-on codelab! You'll learn how to integrate Google's Gemini 
 ### What You'll Build
 
 A real-time chatbot application that:
+
 - ✨ Communicates with Google's Gemini AI model
 - 🛠️ Uses function calling to execute custom tools
 - 🌐 Performs grounded searches with web results
@@ -45,6 +46,7 @@ npm install
 ```
 
 This will install:
+
 - Angular 20 framework
 - `@google/genai` - Gemini API client library
 - TailwindCSS for styling
@@ -107,13 +109,13 @@ constructor() {
 
 ### Key Files to Understand
 
-| File | Purpose |
-|------|---------|
-| `src/services/gemini.service.ts` | Core service for Gemini API integration |
+| File                              | Purpose                                   |
+| --------------------------------- | ----------------------------------------- |
+| `src/services/gemini.service.ts`  | Core service for Gemini API integration   |
 | `src/services/available-tools.ts` | Function declarations and implementations |
-| `src/models/chat.model.ts` | Type definitions for chat messages |
-| `src/app.component.ts` | Main chat interface component |
-| `src/components/chat-message/` | Individual message display component |
+| `src/models/chat.model.ts`        | Type definitions for chat messages        |
+| `src/app.component.ts`            | Main chat interface component             |
+| `src/components/chat-message/`    | Individual message display component      |
 
 ---
 
@@ -147,6 +149,7 @@ private startChat(): void {
 ```
 
 **Key Concepts**:
+
 - **Model**: We're using `gemini-2.5-flash` (fast and efficient)
 - **Tools**: Enable `urlContext` and `googleSearch` for grounded responses
 
@@ -163,12 +166,13 @@ async sendMessage(prompt: string): Promise<ChatMessage> {
   const response: GenerateContentResponse = await this.chat.sendMessage({
     message: prompt,
   });
-  
+
   return await this.handleResponse(response);
 }
 ```
 
 This method:
+
 1. Ensures a chat session exists
 2. Sends the user's message
 3. Processes the response
@@ -203,7 +207,7 @@ private async handleResponse(
   for (const call of functionCalls) {
     const { name, args } = call;
     const tool = toolImplementations[name];
-    
+
     if (tool) {
       const result = await tool(...Object.values(args));
       toolResults.push({
@@ -219,6 +223,7 @@ private async handleResponse(
 ```
 
 **Flow Explanation**:
+
 1. Check if Gemini requests a function call
 2. If yes → Execute the function and send results back
 3. If no → Return the text response with grounding data
@@ -233,19 +238,19 @@ Open `src/services/available-tools.ts` to see how custom functions are defined.
 
 ```typescript
 function getWeather(location: string): object {
-  if (location.toLowerCase().includes("tokyo")) {
-    return { location: "Tokyo", temperature: "15°C", condition: "Cloudy" };
+  if (location.toLowerCase().includes('tokyo')) {
+    return { location: 'Tokyo', temperature: '15°C', condition: 'Cloudy' };
   }
   // ... more locations
-  return { location, temperature: "20°C", condition: "Clear" };
+  return { location, temperature: '20°C', condition: 'Clear' };
 }
 
 function getOrderStatus(orderId: string): object {
   const orderIdNumber = parseInt(orderId, 10);
   if (orderIdNumber > 500) {
-    return { orderId, status: "Shipped" };
+    return { orderId, status: 'Shipped' };
   }
-  return { orderId, status: "Processing" };
+  return { orderId, status: 'Processing' };
 }
 ```
 
@@ -256,17 +261,17 @@ These are **mock functions** for demonstration. In a real app, these would call 
 ```typescript
 export const functionDeclarations: FunctionDeclaration[] = [
   {
-    name: "getWeather",
-    description: "Get the current weather in a given location",
+    name: 'getWeather',
+    description: 'Get the current weather in a given location',
     parameters: {
       type: Type.OBJECT,
       properties: {
         location: {
           type: Type.STRING,
-          description: "The city and state, e.g. San Francisco, CA",
+          description: 'The city and state, e.g. San Francisco, CA',
         },
       },
-      required: ["location"],
+      required: ['location'],
     },
   },
   // ... more functions
@@ -299,19 +304,23 @@ Now it's your turn! Let's add a new function to get stock prices.
 ```typescript
 function getStockPrice(symbol: string): object {
   // Mock stock prices
-  const stocks: { [key: string]: { symbol: string; price: string; change: string } } = {
-    "GOOGL": { symbol: "GOOGL", price: "$175.50", change: "+2.3%" },
-    "AAPL": { symbol: "AAPL", price: "$189.25", change: "+1.8%" },
-    "MSFT": { symbol: "MSFT", price: "$420.10", change: "+0.5%" },
+  const stocks: {
+    [key: string]: { symbol: string; price: string; change: string };
+  } = {
+    GOOGL: { symbol: 'GOOGL', price: '$175.50', change: '+2.3%' },
+    AAPL: { symbol: 'AAPL', price: '$189.25', change: '+1.8%' },
+    MSFT: { symbol: 'MSFT', price: '$420.10', change: '+0.5%' },
   };
-  
+
   const upperSymbol = symbol.toUpperCase();
-  return stocks[upperSymbol] || { 
-    symbol: upperSymbol, 
-    price: "N/A", 
-    change: "N/A",
-    error: "Stock not found" 
-  };
+  return (
+    stocks[upperSymbol] || {
+      symbol: upperSymbol,
+      price: 'N/A',
+      change: 'N/A',
+      error: 'Stock not found',
+    }
+  );
 }
 ```
 
@@ -359,7 +368,7 @@ private startChat(): void {
     config: {
       tools: [
         { functionDeclarations }, // 👈 Add this line!
-        { urlContext: {} }, 
+        { urlContext: {} },
         { googleSearch: {} }
       ],
     },
@@ -398,6 +407,7 @@ Try these prompts:
 Try: "What's the stock price for GOOGL?"
 
 **Expected behavior**:
+
 - Gemini recognizes it needs stock info
 - Calls `getStockPrice("GOOGL")`
 - Returns formatted response with the price
@@ -453,13 +463,15 @@ processedContent = computed(() => {
   // Add [1], [2] citation links to the content
   let content = message.content;
   for (const support of message.groundingSupports) {
-    const links = support.groundingChunkIndices.map(index => {
-      const chunk = message.groundingChunks![index];
-      return `<a href="${chunk.uri}" target="_blank">[${index + 1}]</a>`;
-    }).join('');
+    const links = support.groundingChunkIndices
+      .map((index) => {
+        const chunk = message.groundingChunks![index];
+        return `<a href="${chunk.uri}" target="_blank">[${index + 1}]</a>`;
+      })
+      .join('');
     // Insert links at the appropriate position
   }
-  
+
   return content;
 });
 ```
@@ -477,11 +489,13 @@ processedContent = computed(() => {
 **✅ DO** use environment variables:
 
 1. Create a `.env.local` file:
+
    ```
    VITE_GEMINI_API_KEY=your_actual_key_here
    ```
 
 2. Add `.env.local` to `.gitignore`:
+
    ```
    .env.local
    ```
@@ -520,11 +534,11 @@ async sendMessage(prompt: string): Promise<ChatMessage> {
 
 ### 8.3 Model Selection
 
-| Model | Use Case | Speed | Quality |
-|-------|----------|-------|---------|
-| `gemini-2.5-flash` | Fast responses, chat apps | ⚡⚡⚡ | ⭐⭐⭐ |
-| `gemini-2.5-pro` | Complex tasks, analysis | ⚡⚡ | ⭐⭐⭐⭐⭐ |
-| `gemini-2.0-flash-exp` | Experimental features | ⚡⚡⚡ | ⭐⭐⭐⭐ |
+| Model                  | Use Case                  | Speed  | Quality    |
+| ---------------------- | ------------------------- | ------ | ---------- |
+| `gemini-2.5-flash`     | Fast responses, chat apps | ⚡⚡⚡ | ⭐⭐⭐     |
+| `gemini-2.5-pro`       | Complex tasks, analysis   | ⚡⚡   | ⭐⭐⭐⭐⭐ |
+| `gemini-2.0-flash-exp` | Experimental features     | ⚡⚡⚡ | ⭐⭐⭐⭐   |
 
 ---
 
@@ -533,25 +547,31 @@ async sendMessage(prompt: string): Promise<ChatMessage> {
 Ready to level up? Try these challenges:
 
 ### Challenge 1: Add More Tools
+
 Create functions for:
+
 - Currency conversion
 - Unit conversion (miles to km)
 - Date/time in different timezones
 
 ### Challenge 2: Streaming Responses
+
 Implement streaming to show responses as they're generated (typewriter effect).
 
 **Hint**: Use `streamGenerateContent()` instead of `generateContent()`.
 
 ### Challenge 3: Conversation History
+
 Save chat history to localStorage and restore on page reload.
 
 ### Challenge 4: Multi-Modal Input
+
 Allow users to upload images and ask questions about them.
 
 **Hint**: Use `GoogleGenAI.models.generateContent()` with image parts.
 
 ### Challenge 5: System Instructions
+
 Add custom system instructions to control the AI's personality and behavior.
 
 ```typescript
@@ -569,16 +589,19 @@ this.chat = this.ai.chats.create({
 ## 📚 Additional Resources
 
 ### Official Documentation
+
 - [Gemini API Documentation](https://ai.google.dev/docs)
 - [Function Calling Guide](https://ai.google.dev/docs/function_calling)
 - [Grounding with Google Search](https://ai.google.dev/docs/grounding)
 - [Angular Documentation](https://angular.dev)
 
 ### Code Examples
+
 - [Gemini API Cookbook](https://github.com/google-gemini/cookbook)
 - [Angular Examples](https://angular.dev/examples)
 
 ### Community
+
 - [Google AI Studio](https://aistudio.google.com)
 - [Stack Overflow - gemini-api tag](https://stackoverflow.com/questions/tagged/gemini-api)
 
@@ -592,7 +615,7 @@ Congratulations! You've successfully:
 ✅ Implemented function calling with custom tools  
 ✅ Built a real-time chat interface  
 ✅ Understood grounding and search capabilities  
-✅ Created your own custom AI-powered tool  
+✅ Created your own custom AI-powered tool
 
 ### What's Next?
 
@@ -607,19 +630,25 @@ Congratulations! You've successfully:
 ## 🐛 Troubleshooting
 
 ### Issue: "API Key Invalid"
+
 **Solution**: Double-check your API key in `gemini.service.ts`. Make sure there are no extra spaces.
 
 ### Issue: Functions Not Being Called
-**Solution**: 
+
+**Solution**:
+
 1. Verify function declarations match implementation names
 2. Check that descriptions are clear and specific
 3. Ensure `functionDeclarations` is imported in the service
 
 ### Issue: CORS Errors
+
 **Solution**: The Gemini API should handle CORS automatically. If issues persist, check your API key permissions.
 
 ### Issue: Slow Responses
-**Solution**: 
+
+**Solution**:
+
 1. Use `gemini-2.5-flash` instead of `pro` for faster responses
 2. Reduce the complexity of your prompts
 3. Check your internet connection
@@ -634,5 +663,5 @@ Found an issue or have suggestions? Please let us know!
 
 ---
 
-*Last Updated: October 29, 2025*  
-*Codelab Version: 1.0*
+_Last Updated: October 29, 2025_  
+_Codelab Version: 1.0_
