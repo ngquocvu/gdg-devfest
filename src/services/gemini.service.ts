@@ -18,15 +18,15 @@ export class GeminiService {
   constructor() {
     // IMPORTANT: Replace with your API key
     this.ai = new GoogleGenAI({
-      apiKey: 'YOUR_API_KEY_HERE', // 👈 Replace this!
+      apiKey: 'MOCK_API_KEY', // 👈 Replace this!
     });
   }
 
   private startChat(): void {
     this.chat = this.ai.chats.create({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-1.5-flash',
       config: {
-        tools: [{ urlContext: {} }, { googleSearch: {} }],
+        tools: [{ functionDeclarations }],
       },
     });
   }
